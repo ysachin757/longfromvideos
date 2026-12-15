@@ -1,3 +1,4 @@
+import { NewComposition } from "./NewComposition";
 import { CalculateMetadataFunction, Composition, Still, staticFile } from "remotion";
 import { Episode, EpisodeProps } from "./Episode";
 import { Thumbnail } from "./Thumbnail";
@@ -27,9 +28,17 @@ export const Root: React.FC = () => (
       height={HEIGHT}
       fps={FPS}
       durationInFrames={FPS}
-      defaultProps={{ slug: "pipeline-fixture", timeline: null } as EpisodeProps}
+      defaultProps={{ slug: "britain-looted-india", timeline: null }}
       calculateMetadata={calculateMetadata}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={thumbDefaults} />
+    <Composition
+      id="NewComposition"
+      component={NewComposition}
+      durationInFrames={3000}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
   </>
 );

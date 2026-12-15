@@ -3,6 +3,10 @@ out/
 .cache/
 *.log
 
+# Generated audio + timelines (large binary files; re-generate with `npm run ep -- voice`)
+public/episodes/*/audio/
+public/episodes/*/timeline.json
+
 # Credentials: never commit (YouTube OAuth client + tokens)
 .secrets/
 client_secret*.json

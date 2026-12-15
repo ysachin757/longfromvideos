@@ -1,13 +1,18 @@
 /**
  * Episode pipeline CLI.
  *
- *   npm run ep -- new <slug>                 scaffold episodes/<slug>/{script,research}.json
- *   npm run ep -- check <slug>               schema + editorial lint (free)
- *   npm run ep -- voice <slug> [--mock] [--spend]   voice-over + timeline
- *   npm run ep -- stills <slug>              one review still per scene
- *   npm run ep -- render <slug>              render, master audio, thumbnail, description
- *   npm run ep -- qc <slug> [--allow-mock]   automated quality control on finished files
- *   npm run ep -- build <slug> [--mock] [--spend]   all of the above, stopping at the first error
+ *   npm run ep -- new <slug>                           scaffold episodes/<slug>/{script,research}.json
+ *   npm run ep -- check <slug>                         schema + editorial lint (free)
+ *   npm run ep -- voice <slug> [--mock]                mock mode: silent, free, for testing
+ *   npm run ep -- voice <slug> [--kokoro] [--voice hm_omega]  Kokoro TTS: free local Hindi voice
+ *   npm run ep -- voice <slug> [--spend]               ElevenLabs: real paid voice (needs ELEVENLABS_API_KEY)
+ *   npm run ep -- stills <slug>                        one review still per scene
+ *   npm run ep -- render <slug>                        render, master audio, thumbnail, description
+ *   npm run ep -- qc <slug> [--allow-mock]             automated quality control on finished files
+ *   npm run ep -- build <slug> [--kokoro]              full build with Kokoro TTS (recommended free path)
+ *   npm run ep -- build <slug> [--mock] [--spend]      all of the above, stopping at the first error
+ *
+ * Kokoro voices: hm_omega (Hindi male, default), hm_psi, hf_alpha, hf_beta
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -58,15 +63,16 @@ function loadTimeline(slug: string, script: Script): Timeline {
   return t;
 }
 
-async function voice(slug: string, mock: boolean, spend: boolean) {
+async function voice(slug: string, mock: boolean, spend: boolean, kokoro: boolean, kokoroVoice: string) {
   const { script } = check(slug);
-  const voiced = await voiceEpisode(slug, script, { mock, spend });
+  const voiced = await voiceEpisode(slug, script, { mock, spend, kokoro, kokoroVoice });
   const timeline = buildTimeline(script, voiced, mock, hashScript(script));
   fail(checkTimeline(timeline), "timeline");
   const p = paths(slug);
   mkdirSync(p.publicDir, { recursive: true });
   writeFileSync(p.timeline, JSON.stringify(timeline, null, 1));
-  console.log(`voice: timeline ${(timeline.durationInFrames / timeline.fps / 60).toFixed(2)} min, ${timeline.scenes.length} scenes${mock ? " (MOCK)" : ""}`);
+  const tag = mock ? " (MOCK)" : kokoro ? ` (Kokoro ${kokoroVoice})` : "";
+  console.log(`voice: timeline ${(timeline.durationInFrames / timeline.fps / 60).toFixed(2)} min, ${timeline.scenes.length} scenes${tag}`);
   return timeline;
 }
 
@@ -114,10 +120,13 @@ function scaffold(slug: string) {
 async function main() {
   const [cmd, slug, ...rest] = process.argv.slice(2);
   const flag = (f: string) => rest.includes(`--${f}`);
+  const opt = (f: string) => { const i = rest.indexOf(`--${f}`); return i !== -1 ? rest[i + 1] : undefined; };
   if (!cmd || !slug) {
     console.log(readFileSync(new URL(import.meta.url), "utf8").split("*/")[0]);
     process.exit(1);
   }
+  const kokoro = flag("kokoro");
+  const kokoroVoice = opt("voice") ?? "hm_omega";
   switch (cmd) {
     case "new": return scaffold(slug);
     case "check": {
@@ -126,12 +135,12 @@ async function main() {
       console.log(`voice plan: ${plan.toGenerate} scene(s) / ${plan.characters} characters to generate, ${plan.cached} cached`);
       return;
     }
-    case "voice": return void (await voice(slug, flag("mock"), flag("spend")));
+    case "voice": return void (await voice(slug, flag("mock"), flag("spend"), kokoro, kokoroVoice));
     case "stills": return stills(slug);
     case "render": return render(slug);
     case "qc": return qc(slug, flag("allow-mock"));
     case "build":
-      await voice(slug, flag("mock"), flag("spend"));
+      await voice(slug, flag("mock"), flag("spend"), kokoro, kokoroVoice);
       await stills(slug);
       await render(slug);
       return qc(slug, flag("allow-mock"));

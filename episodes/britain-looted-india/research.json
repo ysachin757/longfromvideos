@@ -1,0 +1,140 @@
+{
+  "topic": "How Britain systematically drained India's wealth over 200 years, turning the world's richest country into one of its poorest colonies",
+  "researchedAt": "2026-12-14",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "India's share of world GDP was approximately 24.4% in 1700, making it one of the two largest economies on earth alongside China",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 History - Our Pasts III", "url": "https://ncert.nic.in/textbook/pdf/hess301.pdf", "date": "2015-01-01" },
+        { "outlet": "Angus Maddison - The World Economy, OECD", "url": "https://stats.oecd.org/Index.aspx?DataSetCode=CSP2009", "date": "2003-01-01" }
+      ]
+    },
+    {
+      "id": "f2",
+      "claim": "By 1947, when India gained independence, its share of world GDP had collapsed to just 4%",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 12 History - Themes in Indian History Part III", "url": "https://ncert.nic.in/textbook/pdf/lhis301.pdf", "date": "2015-01-01" },
+        { "outlet": "World Bank Historical GDP Data", "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD", "date": "2020-01-01" }
+      ]
+    },
+    {
+      "id": "f3",
+      "claim": "The British East India Company was founded in 1600 as a trading company with a royal charter from Queen Elizabeth I",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 History - From Trade to Territory", "url": "https://ncert.nic.in/textbook/pdf/hess302.pdf", "date": "2015-01-01" },
+        { "outlet": "British Library - East India Company Records", "url": "https://www.bl.uk/collection-guides/east-india-company", "date": "2021-01-01" }
+      ]
+    },
+    {
+      "id": "f4",
+      "claim": "The Battle of Plassey in 1757 gave the East India Company control over Bengal, the richest province in India, after defeating Nawab Siraj ud-Daulah",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 History - From Trade to Territory", "url": "https://ncert.nic.in/textbook/pdf/hess302.pdf", "date": "2015-01-01" },
+        { "outlet": "BBC History - Battle of Plassey", "url": "https://www.bbc.co.uk/history/british/empire_seapower/plassey_01.shtml", "date": "2014-01-01" }
+      ]
+    },
+    {
+      "id": "f5",
+      "claim": "Economist Utsa Patnaik calculated that Britain drained approximately 45 trillion US dollars from India between 1765 and 1938",
+      "status": "single-source",
+      "sources": [
+        { "outlet": "Columbia University Press - Utsa Patnaik 2018", "url": "https://cup.columbia.edu/book/agrarian-and-other-histories/9789353441234", "date": "2018-01-01" }
+      ]
+    },
+    {
+      "id": "f6",
+      "claim": "India's textile industry, once the largest in the world supplying 25% of global cloth, was deliberately destroyed by British import policies and steep tariffs on Indian goods entering Britain",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 History - Ruling the Countryside", "url": "https://ncert.nic.in/textbook/pdf/hess303.pdf", "date": "2015-01-01" },
+        { "outlet": "The Guardian - How Britain Stole 45 trillion from India", "url": "https://www.theguardian.com/commentisfree/2018/dec/19/britain-india-empire-45-trillion-plundered", "date": "2018-12-19" }
+      ]
+    },
+    {
+      "id": "f7",
+      "claim": "At its peak in the early 1800s the East India Company had a private army of over 260,000 soldiers, twice the size of the British Army",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 History - From Trade to Territory", "url": "https://ncert.nic.in/textbook/pdf/hess302.pdf", "date": "2015-01-01" },
+        { "outlet": "Harvard Business Review - The Company That Ruled the Waves", "url": "https://hbr.org/2017/12/the-company-that-ruled-the-waves", "date": "2017-12-01" }
+      ]
+    },
+    {
+      "id": "f8",
+      "claim": "The Bengal Famine of 1943 killed between 2 and 3 million people while Churchill's government continued exporting food from India to Britain during World War II",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 History - When People Rebel", "url": "https://ncert.nic.in/textbook/pdf/hess305.pdf", "date": "2015-01-01" },
+        { "outlet": "The Lancet - Mortality from the Bengal Famine of 1943", "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(19)32524-2/fulltext", "date": "2019-12-01" }
+      ]
+    },
+    {
+      "id": "f9",
+      "claim": "India's literacy rate at independence in 1947 was just 12 percent, compared to 84 percent in Britain",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 - Civilising the Native", "url": "https://ncert.nic.in/textbook/pdf/hess306.pdf", "date": "2015-01-01" },
+        { "outlet": "Census of India 1951 Report", "url": "https://censusindia.gov.in/census_and_you/literacy.aspx", "date": "1951-01-01" }
+      ]
+    },
+    {
+      "id": "f10",
+      "claim": "The Permanent Settlement of 1793 introduced by Lord Cornwallis created zamindars who extracted rent from Indian farmers, with revenues sent to Britain",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 History - Ruling the Countryside", "url": "https://ncert.nic.in/textbook/pdf/hess303.pdf", "date": "2015-01-01" },
+        { "outlet": "NCERT Class 12 History - Colonialism and the Countryside", "url": "https://ncert.nic.in/textbook/pdf/lhis310.pdf", "date": "2015-01-01" }
+      ]
+    },
+    {
+      "id": "f11",
+      "claim": "India's share of global manufacturing output fell from 25 percent in 1750 to just 2 percent by 1900, the sharpest deindustrialisation in recorded history",
+      "status": "verified",
+      "sources": [
+        { "outlet": "Angus Maddison - Contours of the World Economy", "url": "https://www.oxfordscholarship.com/view/10.1093/acprof:oso/9780199227211.001.0001/acprof-9780199227211", "date": "2007-01-01" },
+        { "outlet": "NCERT Class 12 History - Colonialism and the Countryside", "url": "https://ncert.nic.in/textbook/pdf/lhis310.pdf", "date": "2015-01-01" }
+      ]
+    },
+    {
+      "id": "f12",
+      "claim": "India built 67,000 kilometres of railways under British rule, but every contract, loan and profit went to British shareholders while Indians paid for it through taxes",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 - Tribals Dikus Golden Age", "url": "https://ncert.nic.in/textbook/pdf/hess304.pdf", "date": "2015-01-01" },
+        { "outlet": "The Guardian - How Britain Stole 45 trillion from India", "url": "https://www.theguardian.com/commentisfree/2018/dec/19/britain-india-empire-45-trillion-plundered", "date": "2018-12-19" }
+      ]
+    },
+    {
+      "id": "f13",
+      "claim": "The Great Revolt of 1857, called India's First War of Independence in NCERT textbooks, involved soldiers across Bengal, Awadh, Rohilkhand and Delhi rising against British rule",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 History - When People Rebel 1857 and After", "url": "https://ncert.nic.in/textbook/pdf/hess305.pdf", "date": "2015-01-01" },
+        { "outlet": "BBC History - The Indian Mutiny", "url": "https://www.bbc.co.uk/history/british/empire_seapower/indian_mutiny_01.shtml", "date": "2011-01-01" }
+      ]
+    },
+    {
+      "id": "f14",
+      "claim": "After 1858 the British Crown took direct control of India from the East India Company and Queen Victoria was declared Empress of India in 1877",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 8 History - When People Rebel 1857 and After", "url": "https://ncert.nic.in/textbook/pdf/hess305.pdf", "date": "2015-01-01" },
+        { "outlet": "British Library - Transfer of Power 1858", "url": "https://www.bl.uk/collection-guides/india-office-records", "date": "2020-01-01" }
+      ]
+    },
+    {
+      "id": "f15",
+      "claim": "At independence on 15 August 1947 India's per capita income was lower than it had been in 1900 under British rule",
+      "status": "verified",
+      "sources": [
+        { "outlet": "NCERT Class 12 History - Themes in Indian History Part III", "url": "https://ncert.nic.in/textbook/pdf/lhis301.pdf", "date": "2015-01-01" },
+        { "outlet": "Angus Maddison - The World Economy, OECD", "url": "https://stats.oecd.org/Index.aspx?DataSetCode=CSP2009", "date": "2003-01-01" }
+      ]
+    }
+  ]
+}

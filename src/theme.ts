@@ -17,16 +17,16 @@ export const body = "Inter, sans-serif";
 export const display = "Anton, Impact, sans-serif";
 
 export const C = {
-  bg: "#0b0f1a",
-  bg2: "#121a2b",
-  panel: "rgba(255,255,255,0.06)",
-  line: "rgba(255,255,255,0.12)",
-  text: "#f4f6fb",
-  dim: "#9aa4b8",
-  up: "#2fd27a",
-  down: "#ff4d5e",
-  accent: "#ffcc33",
-  neutral: "#5aa9ff",
+  bg:      "#0d0a06",
+  bg2:     "#1c1208",
+  panel:   "rgba(245,166,35,0.07)",
+  line:    "rgba(245,166,35,0.10)",
+  text:    "#f4f0e8",
+  dim:     "#9a8e78",
+  up:      "#2fd27a",
+  down:    "#ff4d5e",
+  accent:  "#f5a623",
+  neutral: "#f5a623",
 };
 
 export const toneColor = (t: Tone = "neutral") => C[t];

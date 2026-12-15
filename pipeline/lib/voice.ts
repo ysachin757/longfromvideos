@@ -1,18 +1,22 @@
 /**
- * Voice-over: one ElevenLabs request per scene, with word timings.
- * - Content-addressed cache: unchanged narration is never paid for twice.
- * - Credit pre-check and an explicit spend gate (--spend) before any paid call.
- * - Mock mode: no API calls, estimated timings, silent; for testing the pipeline for free.
+ * Voice-over: ElevenLabs (paid), Kokoro TTS (free, local), or mock (silent).
+ * - Content-addressed cache: unchanged narration is never re-generated.
+ * - Credit pre-check and explicit spend gate for ElevenLabs (--spend).
+ * - Kokoro: free, local, Hindi-accented English, no API key required.
+ * - Mock mode: no audio calls, estimated timings, silent; for testing.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { EnvHttpProxyAgent, fetch } from "undici";
 import type { Script, Voice, Word } from "../../src/schema";
 import { PipelineError } from "./issues";
 import { WORDS_PER_SECOND } from "./lint";
 import { paths } from "./paths";
-import { probeDuration } from "./proc";
+import { probeDuration, run } from "./proc";
+
+const KOKORO_SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), "kokoro_tts.py");
 
 const API = "https://api.elevenlabs.io";
 // Local runs set ELEVENLABS_API_KEY. In a cloud session the proxy injects the key, and only when
@@ -93,9 +97,64 @@ export function planVoice(slug: string, script: Script): VoicePlan {
   return { cached, toGenerate, characters };
 }
 
+/** Estimate word timings evenly across actual audio duration. */
+function estimateWords(narration: string, duration: number): Word[] {
+  const tokens = narration.trim().split(/\s+/);
+  if (!tokens.length) return [];
+  const step = duration / tokens.length;
+  return tokens.map((t, i) => ({
+    text: t,
+    start: parseFloat((i * step).toFixed(3)),
+    end: parseFloat(Math.min((i + 1) * step * 0.92, duration - 0.05).toFixed(3)),
+  }));
+}
+
+/** Generate voice-over using Kokoro TTS — free, local, no API key needed. */
+export async function voiceEpisodeKokoro(slug: string, script: Script, kokoroVoice = "hm_omega"): Promise<Voiced[]> {
+  const p = paths(slug);
+  mkdirSync(p.audioDir, { recursive: true });
+
+  const fakeVoice: Voice = { ...script.voice, voiceId: `kokoro_${kokoroVoice}`, modelId: "kokoro-v0.19" };
+  const out: Voiced[] = [];
+
+  for (const [i, s] of script.scenes.entries()) {
+    const key = cacheKey(s.narration, fakeVoice);
+    const txtPath = path.join(p.audioDir, `${key}.txt`);
+    const wavPath = path.join(p.audioDir, `${key}.wav`);
+    const mp3Path = path.join(p.audioDir, `${key}.mp3`);
+    const metaPath = path.join(p.audioDir, `${key}.json`);
+
+    if (!existsSync(metaPath) || !existsSync(mp3Path)) {
+      console.log(`voice: scene ${i + 1}/${script.scenes.length} → Kokoro ${kokoroVoice}…`);
+      writeFileSync(txtPath, s.narration, "utf8");
+
+      const { stdout } = await run("python", [KOKORO_SCRIPT, kokoroVoice, wavPath, txtPath]);
+      // Take the last non-empty line — guards against any stray warnings on stdout
+      const lastLine = stdout.trim().split(/\r?\n/).filter(Boolean).at(-1) ?? "";
+      const duration = parseFloat(lastLine);
+      if (!Number.isFinite(duration) || duration <= 0) throw new PipelineError(`scene ${i + 1}: Kokoro returned invalid duration "${lastLine}" (full stdout: ${stdout.trim().slice(0, 200)})`);
+
+      await run("ffmpeg", ["-y", "-i", wavPath, "-codec:a", "libmp3lame", "-qscale:a", "2", mp3Path]);
+      try { unlinkSync(wavPath); } catch { /* wav cleanup is best-effort */ }
+      try { unlinkSync(txtPath); } catch { /* txt cleanup is best-effort */ }
+
+      const words = estimateWords(s.narration, duration);
+      writeFileSync(metaPath, JSON.stringify({ narration: s.narration, voice: `kokoro_${kokoroVoice}`, words }));
+    }
+
+    const { words, narration } = JSON.parse(readFileSync(metaPath, "utf8")) as { words: Word[]; narration: string };
+    if (narration !== s.narration) throw new PipelineError(`scene ${i + 1}: cache narration mismatch; delete ${metaPath}`);
+    const duration = await probeDuration(mp3Path);
+    out.push({ audio: `${p.publicRel}/audio/${key}.mp3`, duration, words });
+  }
+
+  return out;
+}
+
 /** Generate (or load from cache) the voice-over for every scene. */
-export async function voiceEpisode(slug: string, script: Script, opts: { mock: boolean; spend: boolean }): Promise<Voiced[]> {
+export async function voiceEpisode(slug: string, script: Script, opts: { mock: boolean; spend: boolean; kokoro?: boolean; kokoroVoice?: string }): Promise<Voiced[]> {
   if (opts.mock) return script.scenes.map((s) => mockWords(s.narration));
+  if (opts.kokoro) return voiceEpisodeKokoro(slug, script, opts.kokoroVoice ?? "hm_omega");
 
   const p = paths(slug);
   mkdirSync(p.audioDir, { recursive: true });

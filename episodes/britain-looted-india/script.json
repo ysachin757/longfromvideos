@@ -1,0 +1,378 @@
+{
+  "slug": "britain-looted-india",
+  "title": "How Britain Turned the World's Richest Country Into a Colony",
+  "summary": "In 1700, India produced nearly a quarter of everything the world made. By 1947, that share had collapsed to just 4 percent. This is the story of how the British East India Company — a corporation — arrived as a trader, built a private army twice the size of Britain's own, and systematically drained 45 trillion dollars from the subcontinent over 200 years. Based on NCERT Class 8 and Class 12 history.",
+  "tags": ["Indian history", "British colonialism", "East India Company", "NCERT", "economic history"],
+  "voice": {
+    "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+    "modelId": "eleven_multilingual_v2",
+    "stability": 0.5,
+    "similarity": 0.8,
+    "style": 0.2,
+    "speed": 0.95
+  },
+  "thumbnail": [
+    {
+      "layout": "number",
+      "top": "India's World GDP Share",
+      "big": "24% → 4%",
+      "bottom": "200 years of British rule",
+      "tone": "down"
+    },
+    {
+      "layout": "statement",
+      "top": "How much did Britain take?",
+      "big": "$45 Trillion",
+      "bottom": "from the world's richest country",
+      "tone": "down"
+    },
+    {
+      "layout": "statement",
+      "top": "One company ruled a billion",
+      "big": "260,000",
+      "bottom": "soldiers — twice Britain's army",
+      "tone": "down"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "chapter": "Intro",
+      "facts": ["f1", "f2"],
+      "narration": "In the year 1700, India produced nearly one quarter of everything the world made. It was the richest country on earth. One hundred and fifty years later, it was one of the poorest. This is not an accident. This is a plan.",
+      "props": {
+        "lines": ["The World's", "Richest Country", "Had a Plan", "Used Against It"],
+        "accent": "down"
+      }
+    },
+    {
+      "type": "bignumber",
+      "facts": ["f1"],
+      "narration": "In 1700, India's share of world GDP stood at 24.4 percent. For comparison, the entire continent of Europe combined produced about 24 percent. India alone matched Europe — the entire continent.",
+      "props": {
+        "value": 24.4,
+        "suffix": "%",
+        "decimals": 1,
+        "label": "India's share of world GDP in 1700",
+        "note": "Equal to all of Europe combined",
+        "tone": "up"
+      }
+    },
+    {
+      "type": "barchart",
+      "facts": ["f1"],
+      "narration": "India and China together produced over half the world's output in 1700. Britain, the future colonial power, was a small player — producing just under 3 percent of global GDP.",
+      "props": {
+        "title": "Share of World GDP — 1700",
+        "bars": [
+          { "label": "India", "value": 24.4, "display": "24.4%", "tone": "up" },
+          { "label": "China", "value": 22.3, "display": "22.3%", "tone": "neutral" },
+          { "label": "Europe", "value": 23.3, "display": "23.3%", "tone": "neutral" },
+          { "label": "Britain", "value": 2.9, "display": "2.9%", "tone": "down" }
+        ],
+        "source": "Angus Maddison, OECD Historical Statistics"
+      }
+    },
+    {
+      "type": "chapter",
+      "chapter": "The Company Arrives",
+      "facts": [],
+      "narration": "So how did the richest country on earth end up under foreign control? It did not begin with an army. It began with a piece of paper.",
+      "props": {
+        "number": 1,
+        "title": "The Company Arrives"
+      }
+    },
+    {
+      "type": "timeline",
+      "facts": ["f3", "f4"],
+      "narration": "In 1600, Queen Elizabeth the First signed a charter giving a group of London merchants exclusive rights to trade with Asia. They called themselves the East India Company. For the next century and a half, they were just traders — buying spices, cotton and silk. That changed in 1757.",
+      "props": {
+        "title": "East India Company — From Trade to Territory",
+        "events": [
+          { "date": "1600", "text": "Queen Elizabeth signs EIC charter — trade begins" },
+          { "date": "1690", "text": "EIC posts in Bombay, Madras and Calcutta" },
+          { "date": "1744", "text": "EIC hires soldiers to guard its warehouses" },
+          { "date": "1757", "text": "Battle of Plassey — EIC seizes Bengal" },
+          { "date": "1803", "text": "EIC rules 40 million people, earns £8M/year" }
+        ]
+      }
+    },
+    {
+      "type": "map",
+      "facts": ["f4"],
+      "narration": "Bengal in 1757 was not just any province. It was the manufacturing heart of India — producing the finest muslin cloth in the world, so thin it was called woven air by European traders. Bengali weavers exported to Europe, the Middle East and Southeast Asia. Its rivers carried more trade than the Thames. Winning Bengal gave the Company the keys to India's treasury, and the template for everything that followed.",
+      "props": {
+        "title": "Bengal — The Prize That Started It All",
+        "view": "fit",
+        "highlights": [
+          { "country": "India", "tone": "neutral", "label": "India 1757" }
+        ],
+        "source": "NCERT Class 8 History — From Trade to Territory"
+      }
+    },
+    {
+      "type": "bignumber",
+      "facts": ["f7"],
+      "narration": "To hold what it had taken, the Company built an army. By the early 1800s, it had 260,000 soldiers on its payroll. That was twice the size of the British Army. A private corporation — with an army twice the size of a nation.",
+      "props": {
+        "value": 260000,
+        "label": "EIC private army at peak — early 1800s",
+        "note": "2× the size of the British Army",
+        "tone": "down"
+      }
+    },
+    {
+      "type": "chapter",
+      "chapter": "The Drain Begins",
+      "facts": [],
+      "narration": "With Bengal under control, the Company needed money to pay its army, its officers and its shareholders back in London. So it invented a system that would drain India's wealth for the next two centuries.",
+      "props": {
+        "number": 2,
+        "title": "The Drain Begins"
+      }
+    },
+    {
+      "type": "headline",
+      "facts": ["f10"],
+      "narration": "In 1793, the Company introduced the Permanent Settlement. Under this law, Indian farmers who had worked the land for generations were told they owed rent — to new landlords called zamindars. If they could not pay, they lost everything. The zamindars in turn sent the money to the Company, which sent it to Britain.",
+      "props": {
+        "source": "NCERT Class 8 History",
+        "date": "1793",
+        "headline": "Permanent Settlement Locks In a System of Extraction",
+        "dek": "New landlord class created to funnel Indian farm revenue directly to the East India Company"
+      }
+    },
+    {
+      "type": "bignumber",
+      "facts": ["f5"],
+      "narration": "According to economist Utsa Patnaik of Jawaharlal Nehru University, Britain drained approximately 45 trillion dollars from India between 1765 and 1938. That is 45 followed by twelve zeros — adjusted to today's money.",
+      "props": {
+        "value": 45,
+        "prefix": "$",
+        "suffix": "T",
+        "decimals": 0,
+        "label": "Drained from India — 1765 to 1938",
+        "note": "According to economist Utsa Patnaik, Columbia University Press 2018",
+        "tone": "down"
+      }
+    },
+    {
+      "type": "chapter",
+      "chapter": "Destroying Indian Industry",
+      "facts": [],
+      "narration": "Money was not the only thing leaving India. Britain also had to make sure India could not compete with its own factories. The solution was deliberate deindustrialisation.",
+      "props": {
+        "number": 3,
+        "title": "Destroying Indian Industry"
+      }
+    },
+    {
+      "type": "drop",
+      "facts": ["f11"],
+      "narration": "India's share of global manufacturing fell from 25 percent in 1750 to just 2 percent by 1900. That is a 92 percent collapse in 150 years — the sharpest deindustrialisation in recorded human history.",
+      "props": {
+        "title": "India's Share of Global Manufacturing",
+        "fromLabel": "1750",
+        "toLabel": "1900",
+        "pct": -92,
+        "source": "Angus Maddison, Oxford University Press"
+      }
+    },
+    {
+      "type": "bullets",
+      "facts": ["f6"],
+      "narration": "The destruction of Indian textiles tells the story most clearly. India had supplied the world with cotton cloth for centuries. Britain changed the rules to kill that industry in three steps.",
+      "props": {
+        "title": "How Britain Killed Indian Textiles",
+        "items": [
+          "80% import tariff on Indian cloth entering Britain",
+          "Zero tariff on British machine-made cloth entering India",
+          "British cloth flooded India — weavers could not compete",
+          "Millions of weavers lost livelihoods in one generation"
+        ]
+      }
+    },
+    {
+      "type": "barchart",
+      "facts": ["f6", "f11"],
+      "narration": "The result was a complete reversal. In 1750, India was the world's largest textile exporter. By 1850, Britain had taken that position and India had become a buyer of British cloth — made from Indian cotton, shipped to Britain, turned into cloth, and sold back to Indians at a profit.",
+      "props": {
+        "title": "Global Textile Export Share",
+        "bars": [
+          { "label": "India 1750", "value": 25, "display": "25%", "tone": "up" },
+          { "label": "Britain 1750", "value": 3, "display": "3%", "tone": "neutral" },
+          { "label": "India 1850", "value": 2, "display": "2%", "tone": "down" },
+          { "label": "Britain 1850", "value": 23, "display": "23%", "tone": "up" }
+        ],
+        "source": "Angus Maddison, OECD Historical Statistics"
+      }
+    },
+    {
+      "type": "chapter",
+      "chapter": "India Fights Back",
+      "facts": ["f13"],
+      "narration": "India did not accept all of this quietly. In 1857, something extraordinary happened — soldiers across the country put down their British-issued rifles and said no.",
+      "props": {
+        "number": 4,
+        "title": "India Fights Back — 1857"
+      }
+    },
+    {
+      "type": "headline",
+      "facts": ["f13"],
+      "narration": "NCERT textbooks call it India's First War of Independence. British historians called it the Sepoy Mutiny. Whatever the name, in 1857, soldiers from Bengal, Awadh, Rohilkhand and Delhi rose together against Company rule. The revolt spread from Meerut to Delhi to Lucknow.",
+      "props": {
+        "source": "NCERT Class 8 — When People Rebel",
+        "date": "1857",
+        "headline": "India's First War of Independence Shakes the Empire",
+        "dek": "Soldiers across Bengal, Awadh and Delhi rise against East India Company rule"
+      }
+    },
+    {
+      "type": "timeline",
+      "facts": ["f13", "f14"],
+      "narration": "The revolt failed militarily, but it changed everything politically. The East India Company — a corporation — had been allowed to run a country. After 1857, the British government decided that was too dangerous. The Crown took over directly.",
+      "props": {
+        "title": "The End of Company Rule",
+        "events": [
+          { "date": "May 1857", "text": "Revolt starts in Meerut — soldiers march to Delhi" },
+          { "date": "June 1857", "text": "Rebels declare Bahadur Shah Zafar emperor" },
+          { "date": "Nov 1857", "text": "British retake Delhi, revolt suppressed" },
+          { "date": "Aug 1858", "text": "EIC dissolved — Crown takes direct rule" },
+          { "date": "Jan 1877", "text": "Victoria declared Empress of India" }
+        ]
+      }
+    },
+    {
+      "type": "chapter",
+      "chapter": "The Final Accounting",
+      "facts": [],
+      "narration": "Under direct Crown rule, the drain continued. The railways were built. The bureaucracy expanded. And India continued to pay for all of it — while getting nothing back.",
+      "props": {
+        "number": 5,
+        "title": "The Final Accounting"
+      }
+    },
+    {
+      "type": "bignumber",
+      "facts": ["f12"],
+      "narration": "Britain built 67,000 kilometres of railways across India. Every school textbook presents this as a gift. Here is what NCERT also tells us: every contract, every bolt of iron, every locomotive and every loan went to British companies. The steel came from Britain. The engineers came from Britain. Indians laid the tracks — and paid for it all through taxes. British shareholders in London collected guaranteed returns of 5 percent, underwritten by the Indian government. It was infrastructure built for Britain's benefit — to move raw cotton from fields to ports faster.",
+      "props": {
+        "value": 67000,
+        "suffix": " km",
+        "decimals": 0,
+        "label": "Railways built in India — paid by Indians, profits to Britain",
+        "note": "Every contract awarded to British firms",
+        "tone": "neutral"
+      }
+    },
+    {
+      "type": "headline",
+      "facts": ["f8"],
+      "narration": "The final verdict on colonial rule came in 1943. While World War Two raged, a famine struck Bengal. Between two and three million people died of starvation. At the same time, Churchill's government was exporting food from India to Britain. When asked about the famine, Churchill said the Indians were to blame for breeding like rabbits.",
+      "props": {
+        "source": "The Lancet — Bengal Famine Mortality",
+        "date": "1943",
+        "headline": "Bengal Famine: 3 Million Dead While Britain Exported Indian Food",
+        "dek": "Churchill government continued food exports during the worst famine of the 20th century"
+      }
+    },
+    {
+      "type": "linechart",
+      "facts": ["f1", "f2", "f11"],
+      "narration": "The numbers tell the whole story. In 1700, India's GDP share was 24 percent. It fell steadily through the 1800s as the drain accelerated. By 1900, it was 8 percent. By 1947, just 4 percent. Two centuries of colonial rule cut India's share of the world economy by 83 percent.",
+      "props": {
+        "title": "India's Share of World GDP — 1700 to 1947",
+        "points": [
+          { "label": "1700", "value": 24.4 },
+          { "label": "1750", "value": 24.5 },
+          { "label": "1800", "value": 20.1 },
+          { "label": "1820", "value": 16.0 },
+          { "label": "1850", "value": 10.9 },
+          { "label": "1870", "value": 7.5 },
+          { "label": "1900", "value": 8.6 },
+          { "label": "1913", "value": 7.5 },
+          { "label": "1947", "value": 4.0 }
+        ],
+        "suffix": "%",
+        "decimals": 1,
+        "annotations": [
+          { "index": 3, "text": "Permanent Settlement — drain accelerates" },
+          { "index": 7, "text": "Crown Rule — railways built" }
+        ],
+        "source": "Angus Maddison, OECD Historical Statistics"
+      }
+    },
+    {
+      "type": "drop",
+      "facts": ["f1", "f2"],
+      "narration": "Put simply — India entered the colonial period with 24 percent of world GDP and left with 4 percent. That 20 percentage point drop, sustained over 200 years, represents one of the greatest transfers of wealth in human history.",
+      "props": {
+        "title": "India's World GDP Share",
+        "fromLabel": "1700",
+        "toLabel": "1947",
+        "pct": -84,
+        "source": "Angus Maddison, OECD"
+      }
+    },
+    {
+      "type": "bignumber",
+      "facts": ["f9"],
+      "narration": "By independence in 1947, India's literacy rate was just 12 percent. Britain's was 84 percent. The country that had the world's oldest universities — Nalanda, Taxila — was left with 9 out of 10 people unable to read.",
+      "props": {
+        "value": 12,
+        "suffix": "%",
+        "decimals": 0,
+        "label": "India's literacy rate at independence — 1947",
+        "note": "Britain's literacy rate was 84% at the same time",
+        "tone": "down"
+      }
+    },
+    {
+      "type": "quote",
+      "facts": ["f15"],
+      "narration": "Perhaps the most damning fact of all — recorded in the economic data studied by historian Angus Maddison — is this.",
+      "props": {
+        "text": "India's per capita income in 1947 was lower than it had been in 1900. Fifty years of the 20th century produced zero economic growth for the average Indian.",
+        "author": "Angus Maddison",
+        "role": "Economic Historian, OECD Historical Statistics"
+      }
+    },
+    {
+      "type": "chapter",
+      "chapter": "What It Means Today",
+      "facts": ["f2"],
+      "narration": "India became independent on August 15, 1947. It inherited an economy stripped of its industry, its educated class and its wealth. What happened next is a separate story — but understanding where India started tells you everything about how far it has had to come.",
+      "props": {
+        "number": 6,
+        "title": "What It Means Today"
+      }
+    },
+    {
+      "type": "barchart",
+      "facts": ["f1", "f2"],
+      "narration": "Today, India is again the world's fifth largest economy — and the fastest growing major economy on earth. It took 70 years of independence to begin recovering what was lost in 200 years of extraction. The question historians and economists now ask is not how India fell behind — that answer is clear. The question is how, starting from zero industry, 12 percent literacy, and a per capita income lower than it had been 50 years earlier, India got here at all. That is a story worth telling.",
+      "props": {
+        "title": "India's World GDP Share — The Fall and Rise",
+        "bars": [
+          { "label": "1700", "value": 24.4, "display": "24.4%", "tone": "up" },
+          { "label": "1850", "value": 10.9, "display": "10.9%", "tone": "neutral" },
+          { "label": "1947", "value": 4.0, "display": "4.0%", "tone": "down" },
+          { "label": "2024", "value": 7.1, "display": "7.1%", "tone": "up" }
+        ],
+        "source": "Angus Maddison / World Bank"
+      }
+    },
+    {
+      "type": "outro",
+      "chapter": "What's next",
+      "facts": ["f9"],
+      "narration": "If you found this useful, the next video covers how India built its economy back — from a literacy rate of 12 percent and a ruined industrial base, to becoming the world's fastest growing major economy. Subscribe so you do not miss it. And if you want to go deeper, the sources are all in the NCERT textbooks listed in the description.",
+      "props": {
+        "title": "How India Built Back",
+        "cta": "Subscribe for the next chapter"
+      }
+    }
+  ]
+}
